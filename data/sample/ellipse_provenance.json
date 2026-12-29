@@ -1,0 +1,27 @@
+{
+  "source_name": "ELLIPSE Corpus (English Language Learner Insight, Proficiency and Skills Evaluation)",
+  "source_url": "https://github.com/scrosseye/ELLIPSE-Corpus/raw/main/ELLIPSE_Final_github_train.csv",
+  "raw_sha256": "782344E99668A3FF508D7410C0EB6E36DA70F3B28F81C96E367F1CA04924B06C",
+  "original_rows": 3911,
+  "sample_rows_kept": 900,
+  "dimensions": [
+    "cohesion",
+    "syntax",
+    "vocabulary",
+    "phraseology",
+    "grammar",
+    "conventions"
+  ],
+  "score_scale": "1.0 to 5.0 (0.5 increments, human-rated)",
+  "split_counts": {
+    "train": 630,
+    "val": 135,
+    "test": 135
+  },
+  "language_profile_counts": {
+    "l2_developing_low_mtld": 450,
+    "standard_higher_mtld": 450
+  },
+  "profile_note": "Derived strictly from ELLIPSE's measured MTLD median split (no fabricated native/non-native labels). Counterfactual dialect/L2 surface-feature stress tests are run separately in src/fairness/bias_audit.py.",
+  "citation": "Crossley et al. (2023), ELLIPSE Corpus, GitHub scrosseye/ELLIPSE-Corpus."
+}

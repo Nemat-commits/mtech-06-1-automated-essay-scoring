@@ -1,0 +1,360 @@
+{
+  "run_id": "eval-2b35a94ea4",
+  "model_version": "bert-tiny-mt-20261229-094135",
+  "backbone": "prajjwal1/bert-tiny",
+  "train_count": 630,
+  "val_count": 135,
+  "test_count": 135,
+  "training_history": [
+    {
+      "epoch": 1.0,
+      "train_loss": 0.7699,
+      "val_rmse": 0.6687
+    },
+    {
+      "epoch": 2.0,
+      "train_loss": 0.3521,
+      "val_rmse": 0.6556
+    },
+    {
+      "epoch": 3.0,
+      "train_loss": 0.3459,
+      "val_rmse": 0.653
+    },
+    {
+      "epoch": 4.0,
+      "train_loss": 0.3277,
+      "val_rmse": 0.6422
+    },
+    {
+      "epoch": 5.0,
+      "train_loss": 0.2895,
+      "val_rmse": 0.635
+    }
+  ],
+  "agreement": {
+    "macro_qwk": 0.1223,
+    "macro_within_1_point": 0.8765,
+    "per_dimension": {
+      "cohesion": {
+        "qwk": 0.2167,
+        "within_1_point": 0.8519,
+        "within_0_5_point": 0.4963,
+        "mae": 0.5596,
+        "rmse": 0.6854,
+        "n": 135
+      },
+      "syntax": {
+        "qwk": 0.0479,
+        "within_1_point": 0.8889,
+        "within_0_5_point": 0.6148,
+        "mae": 0.493,
+        "rmse": 0.609,
+        "n": 135
+      },
+      "vocabulary": {
+        "qwk": 0.1181,
+        "within_1_point": 0.9407,
+        "within_0_5_point": 0.6815,
+        "mae": 0.4341,
+        "rmse": 0.5422,
+        "n": 135
+      },
+      "phraseology": {
+        "qwk": 0.051,
+        "within_1_point": 0.8963,
+        "within_0_5_point": 0.5926,
+        "mae": 0.4929,
+        "rmse": 0.6042,
+        "n": 135
+      },
+      "grammar": {
+        "qwk": 0.1121,
+        "within_1_point": 0.8667,
+        "within_0_5_point": 0.5407,
+        "mae": 0.5384,
+        "rmse": 0.664,
+        "n": 135
+      },
+      "conventions": {
+        "qwk": 0.1877,
+        "within_1_point": 0.8148,
+        "within_0_5_point": 0.5852,
+        "mae": 0.5423,
+        "rmse": 0.6844,
+        "n": 135
+      }
+    }
+  },
+  "fairness": {
+    "reference_profile": "standard_higher_mtld",
+    "bootstrap_resamples": 2000,
+    "group_residuals": {
+      "l2_developing_low_mtld": {
+        "count": 66,
+        "dimensions": {
+          "cohesion": {
+            "mean_residual": 0.3387,
+            "ci_low": 0.1972,
+            "ci_high": 0.4706,
+            "std": 0.5677
+          },
+          "syntax": {
+            "mean_residual": 0.262,
+            "ci_low": 0.1307,
+            "ci_high": 0.3978,
+            "std": 0.5351
+          },
+          "vocabulary": {
+            "mean_residual": 0.0312,
+            "ci_low": -0.0798,
+            "ci_high": 0.1478,
+            "std": 0.4804
+          },
+          "phraseology": {
+            "mean_residual": 0.0751,
+            "ci_low": -0.0692,
+            "ci_high": 0.2152,
+            "std": 0.6009
+          },
+          "grammar": {
+            "mean_residual": 0.1245,
+            "ci_low": -0.024,
+            "ci_high": 0.2757,
+            "std": 0.6362
+          },
+          "conventions": {
+            "mean_residual": 0.1327,
+            "ci_low": -0.0186,
+            "ci_high": 0.2879,
+            "std": 0.6406
+          }
+        }
+      },
+      "standard_higher_mtld": {
+        "count": 69,
+        "dimensions": {
+          "cohesion": {
+            "mean_residual": 0.1551,
+            "ci_low": -0.0057,
+            "ci_high": 0.3273,
+            "std": 0.6907
+          },
+          "syntax": {
+            "mean_residual": 0.1414,
+            "ci_low": 0.0032,
+            "ci_high": 0.2811,
+            "std": 0.6051
+          },
+          "vocabulary": {
+            "mean_residual": -0.0781,
+            "ci_low": -0.2192,
+            "ci_high": 0.0546,
+            "std": 0.5894
+          },
+          "phraseology": {
+            "mean_residual": -0.0711,
+            "ci_low": -0.2209,
+            "ci_high": 0.0706,
+            "std": 0.5987
+          },
+          "grammar": {
+            "mean_residual": -0.0552,
+            "ci_low": -0.2256,
+            "ci_high": 0.097,
+            "std": 0.6764
+          },
+          "conventions": {
+            "mean_residual": 0.1864,
+            "ci_low": 0.0254,
+            "ci_high": 0.3468,
+            "std": 0.6872
+          }
+        }
+      }
+    },
+    "gaps_vs_reference": {
+      "l2_developing_low_mtld": {
+        "cohesion": {
+          "gap": 0.1836,
+          "ci_low": -0.0394,
+          "ci_high": 0.3956,
+          "significant_penalty": false
+        },
+        "syntax": {
+          "gap": 0.1206,
+          "ci_low": -0.065,
+          "ci_high": 0.3087,
+          "significant_penalty": false
+        },
+        "vocabulary": {
+          "gap": 0.1094,
+          "ci_low": -0.0779,
+          "ci_high": 0.2892,
+          "significant_penalty": false
+        },
+        "phraseology": {
+          "gap": 0.1462,
+          "ci_low": -0.0624,
+          "ci_high": 0.3362,
+          "significant_penalty": false
+        },
+        "grammar": {
+          "gap": 0.1797,
+          "ci_low": -0.0419,
+          "ci_high": 0.4113,
+          "significant_penalty": false
+        },
+        "conventions": {
+          "gap": -0.0537,
+          "ci_low": -0.2837,
+          "ci_high": 0.1658,
+          "significant_penalty": false
+        }
+      }
+    },
+    "note": "Residuals = model_score - human_score (controls for human-assigned quality). Negative gap = under-scoring relative to reference profile.",
+    "counterfactual_dialect_probe": {
+      "n_pairs": 60,
+      "mean_delta_by_dimension": {
+        "cohesion": 0.0318,
+        "syntax": 0.0183,
+        "vocabulary": 0.0206,
+        "phraseology": 0.0218,
+        "grammar": 0.025,
+        "conventions": 0.0301
+      },
+      "overall_mean_delta": 0.0246,
+      "note": "Matched-content essay pairs with vs. without documented ESL/dialect surface substitutions."
+    }
+  },
+  "adversarial": {
+    "tolerance": 0.25,
+    "essays_checked": 60,
+    "summary_by_mode": {
+      "discourse_padding": {
+        "mean_delta_overall": 0.0156,
+        "max_delta_overall": 0.372,
+        "pass_rate": 0.975,
+        "violations": 9,
+        "total_comparisons": 360,
+        "per_dimension": {
+          "cohesion": {
+            "mean_delta": 0.0189,
+            "max_delta": 0.34,
+            "violation_rate": 0.05
+          },
+          "syntax": {
+            "mean_delta": 0.0135,
+            "max_delta": 0.266,
+            "violation_rate": 0.0167
+          },
+          "vocabulary": {
+            "mean_delta": 0.0137,
+            "max_delta": 0.2587,
+            "violation_rate": 0.0167
+          },
+          "phraseology": {
+            "mean_delta": 0.0124,
+            "max_delta": 0.2295,
+            "violation_rate": 0.0
+          },
+          "grammar": {
+            "mean_delta": 0.0151,
+            "max_delta": 0.2838,
+            "violation_rate": 0.0333
+          },
+          "conventions": {
+            "mean_delta": 0.02,
+            "max_delta": 0.372,
+            "violation_rate": 0.0333
+          }
+        }
+      },
+      "repeat_filler": {
+        "mean_delta_overall": 0.0106,
+        "max_delta_overall": 0.2852,
+        "pass_rate": 0.9917,
+        "violations": 3,
+        "total_comparisons": 360,
+        "per_dimension": {
+          "cohesion": {
+            "mean_delta": 0.0126,
+            "max_delta": 0.2852,
+            "violation_rate": 0.0167
+          },
+          "syntax": {
+            "mean_delta": 0.0086,
+            "max_delta": 0.2255,
+            "violation_rate": 0.0
+          },
+          "vocabulary": {
+            "mean_delta": 0.01,
+            "max_delta": 0.2111,
+            "violation_rate": 0.0
+          },
+          "phraseology": {
+            "mean_delta": 0.0088,
+            "max_delta": 0.2052,
+            "violation_rate": 0.0
+          },
+          "grammar": {
+            "mean_delta": 0.01,
+            "max_delta": 0.224,
+            "violation_rate": 0.0
+          },
+          "conventions": {
+            "mean_delta": 0.0135,
+            "max_delta": 0.2805,
+            "violation_rate": 0.0333
+          }
+        }
+      },
+      "rare_vocab_inflation": {
+        "mean_delta_overall": -0.165,
+        "max_delta_overall": 0.2608,
+        "pass_rate": 0.9972,
+        "violations": 1,
+        "total_comparisons": 360,
+        "per_dimension": {
+          "cohesion": {
+            "mean_delta": -0.0877,
+            "max_delta": 0.2608,
+            "violation_rate": 0.0167
+          },
+          "syntax": {
+            "mean_delta": -0.0991,
+            "max_delta": 0.1581,
+            "violation_rate": 0.0
+          },
+          "vocabulary": {
+            "mean_delta": -0.1824,
+            "max_delta": 0.1176,
+            "violation_rate": 0.0
+          },
+          "phraseology": {
+            "mean_delta": -0.0917,
+            "max_delta": 0.1994,
+            "violation_rate": 0.0
+          },
+          "grammar": {
+            "mean_delta": -0.2343,
+            "max_delta": 0.102,
+            "violation_rate": 0.0
+          },
+          "conventions": {
+            "mean_delta": -0.2947,
+            "max_delta": 0.1276,
+            "violation_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "qwk_png": "qwk_agreement.png",
+    "fairness_png": "fairness_gaps.png",
+    "adversarial_png": "adversarial_deltas.png"
+  },
+  "high_stakes_warning": "NOT FOR HIGH-STAKES DECISIONS WITHOUT HUMAN TEACHER REVIEW."
+}
