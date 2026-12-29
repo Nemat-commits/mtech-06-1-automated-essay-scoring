@@ -34,12 +34,25 @@ def main() -> None:
     svc = AESService(cfg)
     with factory() as db:
         seed = svc.seed_from_csv(db)
+        model_note = "checkpoint-loaded"
+        report: dict[str, object] = {}
         if not svc.load_if_available(db):
-            report = svc.train_and_evaluate(db, epochs=5, batch_size=16, tolerance=0.25)
-        else:
-            report = {"skipped": True}
+            try:
+                report = svc.train_and_evaluate(db, epochs=5, batch_size=16, tolerance=0.25)
+                model_note = "trained"
+            except Exception as exc:  # e.g. Hugging Face hub unreachable in offline sandboxes
+                model_note = f"training-failed: {type(exc).__name__}: {exc}"
+                print(
+                    "WARNING: checkpoint training failed; the API will serve data/endpoints "
+                    "but POST /api/v1/score will return 503 MODEL_NOT_READY until a checkpoint "
+                    f"exists under artifacts/model/. Cause: {model_note}",
+                    file=sys.stderr,
+                )
     engine.dispose()
-    print(json.dumps({"seed": seed, "train_summary": {k: report[k] for k in ("model_version", "train_count", "test_count", "agreement", "adversarial") if k in report}}, indent=2))
+    summary = {"seed": seed, "model_status": model_note}
+    if report:
+        summary["train_summary"] = {k: report[k] for k in ("model_version", "train_count", "test_count", "agreement", "baselines", "adversarial") if k in report}
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

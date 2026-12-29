@@ -1,4 +1,5 @@
 # Database Schema — Project 06.1
+> **Errata (fix pass):** There is no `dialect_marker` column in the shipped schema; `language_profile` holds MTLD bands. The shipped schema also adds `essays.full_text`, range/split CHECK constraints, and `text_excerpt` is capped at 500 chars by the service layer.
 
 Preserves **exact Brief Section 6 table and column names** (p. 45):
 

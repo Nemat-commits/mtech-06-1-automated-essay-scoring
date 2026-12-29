@@ -356,5 +356,139 @@
     "fairness_png": "fairness_gaps.png",
     "adversarial_png": "adversarial_deltas.png"
   },
-  "high_stakes_warning": "NOT FOR HIGH-STAKES DECISIONS WITHOUT HUMAN TEACHER REVIEW."
+  "high_stakes_warning": "NOT FOR HIGH-STAKES DECISIONS WITHOUT HUMAN TEACHER REVIEW.",
+  "baselines": {
+    "train_mean": {
+      "description": "Per-dimension train-set human mean predicted for every test essay.",
+      "constant_per_dimension": {
+        "cohesion": 3.0858,
+        "syntax": 3.0031,
+        "vocabulary": 3.2063,
+        "phraseology": 3.0795,
+        "grammar": 3.0094,
+        "conventions": 3.0787
+      },
+      "agreement": {
+        "macro_qwk": 0.0,
+        "macro_within_1_point": 0.9069,
+        "per_dimension": {
+          "cohesion": {
+            "qwk": 0.0,
+            "within_1_point": 0.8833,
+            "within_0_5_point": 0.5167,
+            "mae": 0.5254,
+            "rmse": 0.641,
+            "n": 120
+          },
+          "syntax": {
+            "qwk": 0.0,
+            "within_1_point": 0.9083,
+            "within_0_5_point": 0.6,
+            "mae": 0.4094,
+            "rmse": 0.5588,
+            "n": 120
+          },
+          "vocabulary": {
+            "qwk": 0.0,
+            "within_1_point": 0.9833,
+            "within_0_5_point": 0.75,
+            "mae": 0.3753,
+            "rmse": 0.4519,
+            "n": 120
+          },
+          "phraseology": {
+            "qwk": 0.0,
+            "within_1_point": 0.9333,
+            "within_0_5_point": 0.5333,
+            "mae": 0.4911,
+            "rmse": 0.6038,
+            "n": 120
+          },
+          "grammar": {
+            "qwk": 0.0,
+            "within_1_point": 0.875,
+            "within_0_5_point": 0.5417,
+            "mae": 0.4535,
+            "rmse": 0.5952,
+            "n": 120
+          },
+          "conventions": {
+            "qwk": 0.0,
+            "within_1_point": 0.8583,
+            "within_0_5_point": 0.5,
+            "mae": 0.5423,
+            "rmse": 0.6628,
+            "n": 120
+          }
+        }
+      }
+    },
+    "scale_midpoint": {
+      "description": "Constant 3.0 (rubric scale midpoint) predicted for every test essay.",
+      "constant": 3.0,
+      "agreement": {
+        "macro_qwk": 0.0,
+        "macro_within_1_point": 0.9792,
+        "per_dimension": {
+          "cohesion": {
+            "qwk": 0.0,
+            "within_1_point": 0.9667,
+            "within_0_5_point": 0.725,
+            "mae": 0.5125,
+            "rmse": 0.6535,
+            "n": 120
+          },
+          "syntax": {
+            "qwk": 0.0,
+            "within_1_point": 0.9917,
+            "within_0_5_point": 0.8,
+            "mae": 0.4083,
+            "rmse": 0.559,
+            "n": 120
+          },
+          "vocabulary": {
+            "qwk": 0.0,
+            "within_1_point": 0.9833,
+            "within_0_5_point": 0.8583,
+            "mae": 0.3375,
+            "rmse": 0.5062,
+            "n": 120
+          },
+          "phraseology": {
+            "qwk": 0.0,
+            "within_1_point": 0.9833,
+            "within_0_5_point": 0.7417,
+            "mae": 0.4792,
+            "rmse": 0.6208,
+            "n": 120
+          },
+          "grammar": {
+            "qwk": 0.0,
+            "within_1_point": 0.9833,
+            "within_0_5_point": 0.775,
+            "mae": 0.45,
+            "rmse": 0.5951,
+            "n": 120
+          },
+          "conventions": {
+            "qwk": 0.0,
+            "within_1_point": 0.9667,
+            "within_0_5_point": 0.6917,
+            "mae": 0.5292,
+            "rmse": 0.6724,
+            "n": 120
+          }
+        }
+      }
+    }
+  },
+  "data_split_version": "v2 (prompt-grouped, seed=42)",
+  "model_beats_train_mean_within_1": false,
+  "model_beats_scale_midpoint_within_1": false,
+  "evaluation_warnings": [
+    "Legacy model metrics in \"agreement\"/\"fairness\"/\"adversarial\" were computed on the superseded v1 random split (630/135/135), in which 43 of 44 prompts appeared in more than one split. They are retained as a historical record only and must not be cited as held-out performance on the current v2 prompt-grouped split (635/145/120). Retraining is required for v2 model metrics.",
+    "On the v1 test split, trivial constant baselines matched or beat the legacy model on within-1-point accuracy: constant 3.0 scored within-1 = 0.9642 (MAE 0.4667) and per-dimension train-mean scored within-1 = 0.8765 (MAE 0.4841), versus legacy model within-1 = 0.8765 (macro MAE 0.51) and macro QWK 0.1223. The legacy model's only edge was QWK > 0 (baselines have QWK 0 by construction).",
+    "\"baselines\" in this file are recomputed on the current v2 prompt-grouped test split (train n=635, test n=120) and are the correct yardstick for any retrained model.",
+    "Fairness sections use superseded MTLD profile labels (standard_higher_mtld / l2_developing_low_mtld) from the v1 run; current labels are mtld_above_median / mtld_below_median. The counterfactual probe in the v1 run applied 4 regex surface substitutions; it was mislabelled a dialect probe and is renamed counterfactual_surface_probe in current code."
+  ]
 }
