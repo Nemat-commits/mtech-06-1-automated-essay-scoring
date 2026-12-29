@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubric-essay-scoring"
+version = "1.0.0"
+description = "Project 06.1: Rubric-aligned multi-task neural essay scoring with length/vocabulary controls and fairness testing."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/web/*"]
