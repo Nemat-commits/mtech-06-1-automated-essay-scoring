@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-essay_scoring_aes}
+      POSTGRES_USER: ${POSTGRES_USER:-aes_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - aes_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aes_user} -d ${POSTGRES_DB:-essay_scoring_aes}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aes_user}:${POSTGRES_PASSWORD:-changeme}@db:5432/${POSTGRES_DB:-essay_scoring_aes}
+      HF_MODEL_NAME: ${HF_MODEL_NAME:-prajjwal1/bert-tiny}
+      DATA_SAMPLE_DIR: /app/data/sample
+      ARTIFACTS_DIR: /app/artifacts
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - aes_artifacts:/app/artifacts
+
+volumes:
+  aes_pgdata:
+  aes_artifacts:

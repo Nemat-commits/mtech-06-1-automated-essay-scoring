@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubric-Aligned Essay Scoring &amp; Bias Testing — Project 06.1</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/vendor/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" type="module" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">06.1</div>
+        <div>
+          <h1>Rubric-Aligned Automated Essay Scoring</h1>
+          <p class="subtitle">Multi-Task Pretrained Transformer · Length Controls · Fairness Audit · QWK Agreement</p>
+        </div>
+      </div>
+      <div class="status-strip">
+        <span class="pill" id="pillModel">Model: checking</span>
+        <span class="pill warn">Formative Aid Only · Human Review Required</span>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="scorer">1. Rubric Scorer (F1)</button>
+      <button class="tab" data-tab="adversarial">2. Length/Vocab Controls (F2)</button>
+      <button class="tab" data-tab="fairness">3. Fairness Audit (F3)</button>
+      <button class="tab" data-tab="agreement">4. Human Agreement (F4)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="warning-bar">
+      <strong>High-Stakes Use Notice (Mandatory):</strong> This model is designed strictly for formative feedback and bias auditing. It must <strong>never</strong> be used for final grades, admissions, scholarships, or pass/fail decisions without independent teacher review.
+    </div>
+
+    <section id="tab-scorer" class="panel active">
+      <article class="card">
+        <h2>F1 — Multi-Task Rubric Scoring with Sentence Evidence</h2>
+        <textarea id="essayInput" rows="7" placeholder="Paste an essay (minimum 15 words) to score across Cohesion, Syntax, Vocabulary, Phraseology, Grammar, and Conventions...">Education shapes how communities solve difficult problems together. When students practice critical writing, they learn to organize evidence clearly instead of relying on slogans. Furthermore, peer discussion helps writers spot gaps in logic and strengthen their arguments with concrete examples. Good teachers give specific rubric feedback so every learner understands how to improve their structure, clarity, and command of language over time.</textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnScore">Score Essay</button>
+          <button class="btn btn-danger-outline" id="btnTestShortFail">Test Too-Short Failure (422)</button>
+        </div>
+        <div id="scoreError" class="error-box hidden"></div>
+        <div id="scoreResults" class="hidden">
+          <div id="scoreGrid" class="score-grid"></div>
+          <h3>Evidence Sentences (Leave-One-Sentence-Out Attribution)</h3>
+          <div id="evidenceBox" class="table-wrap"></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-adversarial" class="panel">
+      <article class="card">
+        <h2>F2 — Adversarial Length &amp; Rare-Vocabulary Controls</h2>
+        <p class="card-desc">Tests whether adding content-free filler sentences, repetition, or thesaurus swaps unfairly inflates scores above the +0.25 tolerance.</p>
+        <button class="btn btn-primary" id="btnRunAdv">Check Current Essay Against Perturbations</button>
+        <div id="advBox" class="metric-note" style="margin-top:10px;">Run perturbation check or inspect held-out report below.</div>
+        <div class="chart-box"><canvas id="advChart"></canvas></div>
+      </article>
+    </section>
+
+    <section id="tab-fairness" class="panel">
+      <article class="card">
+        <h2>F3 — Fairness &amp; Bias Testing (Controlling for Human Score)</h2>
+        <p class="card-desc">Compares residual score differences (<code>model − human</code>) across ELLIPSE MTLD profiles with 2,000-resample bootstrap 95% confidence intervals, plus matched-content counterfactual L2/dialect surface probes.</p>
+        <div id="fairnessBox" class="metric-note">Loading report...</div>
+        <div class="chart-box"><canvas id="fairChart"></canvas></div>
+      </article>
+    </section>
+
+    <section id="tab-agreement" class="panel">
+      <article class="card">
+        <div class="card-head">
+          <h2>F4 — Human Agreement (QWK &amp; Within ±1.0 Point)</h2>
+          <div class="form-actions">
+            <a class="btn btn-secondary" href="/api/v1/evaluation/artifacts/qwk_agreement.png" target="_blank" rel="noopener">QWK PNG</a>
+            <a class="btn btn-secondary" href="/api/v1/evaluation/artifacts/fairness_gaps.png" target="_blank" rel="noopener">Fairness PNG</a>
+            <a class="btn btn-secondary" href="/api/v1/evaluation/artifacts/adversarial_deltas.png" target="_blank" rel="noopener">Adversarial PNG</a>
+          </div>
+        </div>
+        <div id="agreeSummary" class="metric-note">Loading...</div>
+        <div class="chart-box"><canvas id="qwkChart"></canvas></div>
+        <div class="table-wrap"><table id="agreeTable"><thead><tr><th>Dimension</th><th>QWK</th><th>Within ±1.0</th><th>Within ±0.5</th><th>MAE</th><th>RMSE</th><th>N</th></tr></thead><tbody></tbody></table></div>
+      </article>
+    </section>
+  </main>
+  <footer class="footer"><span>Intern 06 — Nemat Ullah · M-Tech Batch 2 (2026) · Project 06.1</span><a href="/docs" target="_blank" rel="noopener">OpenAPI Docs</a></footer>
+</body>
+</html>
