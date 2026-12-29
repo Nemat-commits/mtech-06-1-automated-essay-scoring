@@ -46,7 +46,7 @@ class EssayDataset(Dataset):
         texts: list[str],
         targets: np.ndarray,
         tokenizer: Any,
-        max_length: int = 256,
+        max_length: int = 512,
     ) -> None:
         self.encodings = tokenizer(
             texts,
@@ -101,20 +101,42 @@ class RubricScorerBundle:
                 all_preds.append(clipped)
         return np.vstack(all_preds) if all_preds else np.zeros((0, len(self.dimensions)), dtype=np.float64)
 
-    def score_with_evidence(self, text: str, top_k_sentences: int = 2) -> tuple[dict[str, float], dict[str, list[dict[str, Any]]]]:
-        """Score one essay and extract top evidence sentences via leave-one-sentence-out attribution."""
+    def score_with_evidence(
+        self, text: str, top_k_sentences: int = 2, max_probes: int = 40
+    ) -> tuple[dict[str, float], dict[str, list[dict[str, Any]]], dict[str, Any]]:
+        """Score one essay and extract top evidence sentences via leave-one-sentence-out attribution.
+
+        Returns (scores, evidence, coverage). Coverage reports how many sentences
+        were actually probed out of the total, so downstream consumers never have
+        to guess whether evidence was computed over the whole essay. When the
+        essay has more sentences than max_probes, probes are evenly strided
+        across the full essay (not just the opening sentences).
+        """
         base_vec = self.predict_batch([text], batch_size=1)[0]
         scores = {dim: round(float(base_vec[i]), 3) for i, dim in enumerate(self.dimensions)}
 
         sents = split_sentences(text)
         evidence: dict[str, list[dict[str, Any]]] = {}
+        coverage: dict[str, Any] = {
+            "total_sentences": len(sents),
+            "probed_sentences": 0,
+            "probe_sentences_capped": False,
+            "max_probes": max_probes,
+        }
         if len(sents) <= 1:
             for dim in self.dimensions:
                 evidence[dim] = [{"sentence": sents[0][:240], "contribution": 0.0}] if sents else []
-            return scores, evidence
+            coverage["probed_sentences"] = len(sents)
+            return scores, evidence, coverage
 
-        # Limit LOO probes to max 10 representative sentences for snappy CPU latency.
-        probe_indices = list(range(len(sents)))[:10]
+        if len(sents) <= max_probes:
+            probe_indices = list(range(len(sents)))
+        else:
+            # Evenly strided probes across the whole essay, deterministic.
+            stride = len(sents) / max_probes
+            probe_indices = sorted({int(i * stride) for i in range(max_probes)})
+            coverage["probe_sentences_capped"] = True
+        coverage["probed_sentences"] = len(probe_indices)
         ablated_texts = [" ".join(s for j, s in enumerate(sents) if j != idx) for idx in probe_indices]
         ablated_preds = self.predict_batch(ablated_texts, batch_size=10)
 
@@ -125,7 +147,7 @@ class RubricScorerBundle:
                 drops.append({"sentence": sents[s_idx][:220], "contribution": round(contrib, 4)})
             drops.sort(key=lambda x: -abs(x["contribution"]))
             evidence[dim] = drops[:top_k_sentences]
-        return scores, evidence
+        return scores, evidence, coverage
 
     def save(self, directory: Path) -> None:
         directory.mkdir(parents=True, exist_ok=True)
@@ -144,7 +166,9 @@ class RubricScorerBundle:
 
     @classmethod
     def load(cls, directory: Path) -> RubricScorerBundle:
-        ckpt = torch.load(directory / "rubric_transformer.pt", map_location="cpu", weights_only=False)
+        # weights_only=True: checkpoint holds only tensors + primitive metadata
+        # (see save()), so unpickling arbitrary code is unnecessary and unsafe.
+        ckpt = torch.load(directory / "rubric_transformer.pt", map_location="cpu", weights_only=True)
         model = MultiTaskRubricTransformer(ckpt["model_name"], ckpt["dimensions"])
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
@@ -167,7 +191,7 @@ def train_rubric_model(
     val_targets: np.ndarray,
     dimensions: list[str],
     model_name: str = "prajjwal1/bert-tiny",
-    max_length: int = 256,
+    max_length: int = 512,
     epochs: int = 4,
     batch_size: int = 16,
     lr: float = 3e-4,

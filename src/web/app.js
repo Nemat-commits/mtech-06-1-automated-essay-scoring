@@ -42,8 +42,8 @@ async function loadReport() {
     return `<tr><td><strong>${esc(d)}</strong></td><td>${x.qwk}</td><td>${(x.within_1_point*100).toFixed(1)}%</td><td>${(x.within_0_5_point*100).toFixed(1)}%</td><td>${x.mae}</td><td>${x.rmse}</td><td>${x.n}</td></tr>`;
   }).join("");
 
-  const probe = fa.counterfactual_dialect_probe;
-  $("#fairnessBox").innerHTML = `<strong>Reference:</strong> ${esc(fa.reference_profile)} · <strong>Bootstrap resamples:</strong> ${fa.bootstrap_resamples}<br><strong>Counterfactual ESL/Dialect Surface Probe (n=${probe.n_pairs}):</strong> overall mean &Delta; = <strong>${probe.overall_mean_delta}</strong>`;
+  const probe = fa.counterfactual_surface_probe || fa.counterfactual_dialect_probe || {};
+  $("#fairnessBox").innerHTML = `<strong>Reference:</strong> ${esc(fa.reference_profile)} · <strong>Bootstrap resamples:</strong> ${fa.bootstrap_resamples}<br><strong>Counterfactual Surface-Feature Probe (4 regex edits, n=${probe.n_pairs ?? 0}):</strong> overall mean &Delta; = <strong>${probe.overall_mean_delta ?? "n/a"}</strong>`;
 
   if (typeof Chart === "undefined") return;
   if (charts.qwk) charts.qwk.destroy();

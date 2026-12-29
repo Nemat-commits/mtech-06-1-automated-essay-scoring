@@ -23,11 +23,17 @@ def build_engine(database_url: str) -> Engine:
         kwargs["connect_args"] = {"check_same_thread": False}
     engine = create_engine(database_url, **kwargs)
     if database_url.startswith("sqlite"):
+
         @event.listens_for(engine, "connect")
         def _fk(conn: Any, _rec: Any) -> None:
-            cur = conn.cursor(); cur.execute("PRAGMA foreign_keys=ON"); cur.close()
+            cur = conn.cursor()
+            cur.execute("PRAGMA foreign_keys=ON")
+            cur.close()
+
     return engine
 
 
 def create_session_factory(engine: Engine) -> sessionmaker[Session]:
-    return sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
+    return sessionmaker(
+        bind=engine, autoflush=False, autocommit=False, expire_on_commit=False
+    )

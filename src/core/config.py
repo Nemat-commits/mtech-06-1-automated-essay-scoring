@@ -17,7 +17,10 @@ class Settings(BaseSettings):
     app_version: str = Field(default="1.0.0")
     database_url: str = Field(default="sqlite:///./data/essay_scoring.db")
     hf_model_name: str = Field(default="prajjwal1/bert-tiny")
-    max_seq_length: int = Field(default=256, ge=64, le=512)
+    # 512 = bert-tiny positional limit; the previous 256 default truncated the
+    # tail of the median-length (401-word) ELLIPSE essay. Longer inputs are
+    # still truncated by the tokenizer, now at the model's full context.
+    max_seq_length: int = Field(default=512, ge=64, le=512)
     data_sample_dir: Path = Field(default=Path("data/sample"))
     artifacts_dir: Path = Field(default=Path("artifacts"))
     random_seed: int = Field(default=42)

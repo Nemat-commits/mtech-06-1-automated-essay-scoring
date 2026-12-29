@@ -1,4 +1,6 @@
 # Interface List — Project 06.1
+> **Errata (fix pass):** Endpoints below are now implemented as listed (`POST /essays`, `GET /fairness/report`, `GET /agreement/report` added in the fix pass).
+> **Errata (fix pass):** Profile names `standard` / `l2_esl` / `dialect` were never shipped: ELLIPSE has no such labels. Actual profiles are MTLD lexical-diversity bands `mtld_above_median` / `mtld_below_median` (plus `unlabelled` for API-submitted essays).
 
 REST API (`/api/v1`):
 - `GET /health` — DB status, essays count, active model version, high-stakes disclaimer flag.

@@ -14,14 +14,17 @@
   ],
   "score_scale": "1.0 to 5.0 (0.5 increments, human-rated)",
   "split_counts": {
-    "train": 630,
-    "val": 135,
-    "test": 135
+    "train": 635,
+    "val": 145,
+    "test": 120
   },
+  "split_method": "Prompt-grouped deterministic split (seed=42): all essays sharing a prompt are assigned to a single split, targeting ~70/15/15 row counts. No prompt appears in more than one split.",
+  "truncated_rows": 97,
+  "text_storage_note": "Stored full_text is line-ending-normalised and truncated to 3500 chars where necessary (text_truncated=1). text_hash and word_count are computed on the stored text, so they verify exactly against the CSV.",
   "language_profile_counts": {
-    "l2_developing_low_mtld": 450,
-    "standard_higher_mtld": 450
+    "mtld_below_median": 450,
+    "mtld_above_median": 450
   },
-  "profile_note": "Derived strictly from ELLIPSE's measured MTLD median split (no fabricated native/non-native labels). Counterfactual dialect/L2 surface-feature stress tests are run separately in src/fairness/bias_audit.py.",
+  "profile_note": "Derived strictly from ELLIPSE's measured MTLD median split (mtld_above_median / mtld_below_median). This is a lexical-diversity band, NOT a native/non-native or dialect label; ELLIPSE metadata does not support such labels and none are fabricated. Surface-feature counterfactuals are run separately in src/fairness (see AESService surface-feature probe).",
   "citation": "Crossley et al. (2023), ELLIPSE Corpus, GitHub scrosseye/ELLIPSE-Corpus."
 }

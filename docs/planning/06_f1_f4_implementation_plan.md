@@ -1,4 +1,5 @@
 # F1–F4 Implementation Plan — Project 06.1
+> **Errata (fix pass):** Shipped data layer: official ELLIPSE CSV, 6 rubric dimensions (cohesion, syntax, vocabulary, phraseology, grammar, conventions) — not the 4 dimensions sketched here — with a prompt-grouped 635/145/120 split (v2; the original random split leaked prompts and is superseded). Profiles are MTLD bands; see 04 errata.
 
 1. **Data layer:** Fetch official ELLIPSE CSV (or synthetic rubric corpus fallback if unreachable/unlicensed) with explicit `standard`, `l2_esl`, and `dialect` profiles, 4 rubric dimensions (`content`, `organization`, `evidence`, `language`), deterministic 70/15/15 train/val/test split.
 2. **F1 (`src/models/rubric_encoder.py`):** PyTorch `nn.Module` wrapping Hugging Face `AutoModel` with mean pooling + dropout + 4 linear heads trained with multi-task `SmoothL1Loss` (+ length-invariant consistency regulariser!). Sentence leave-one-out evidence attribution.

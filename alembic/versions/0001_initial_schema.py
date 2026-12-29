@@ -19,9 +19,12 @@ def upgrade() -> None:
         sa.Column("text_hash", sa.String(64), nullable=False, unique=True),
         sa.Column("language_profile", sa.String(32), nullable=False),
         sa.Column("text_excerpt", sa.Text(), nullable=False),
+        sa.Column("full_text", sa.Text(), nullable=False),
         sa.Column("word_count", sa.Integer(), nullable=False),
         sa.Column("split", sa.String(12), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.CheckConstraint("split IN ('train', 'val', 'test', 'inference')", name="ck_essays_split_allowed"),
+        sa.CheckConstraint("word_count >= 0", name="ck_essays_word_count_nonnegative"),
     )
     op.create_index("idx_essays_profile", "essays", ["language_profile"])
     op.create_index("idx_essays_split", "essays", ["split"])
@@ -34,6 +37,7 @@ def upgrade() -> None:
         sa.Column("dimension", sa.String(32), nullable=False),
         sa.Column("score", sa.Float(), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.CheckConstraint("score >= 1.0 AND score <= 5.0", name="ck_human_scores_score_range"),
     )
     op.create_index("idx_human_scores_essay_dim", "human_scores", ["essay_id", "dimension"])
 
@@ -46,6 +50,7 @@ def upgrade() -> None:
         sa.Column("score", sa.Float(), nullable=False),
         sa.Column("evidence_json", JSON_TYPE, nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.CheckConstraint("score >= 1.0 AND score <= 5.0", name="ck_model_scores_score_range"),
     )
     op.create_index("idx_model_scores_essay_ver", "model_scores", ["essay_id", "model_version"])
 

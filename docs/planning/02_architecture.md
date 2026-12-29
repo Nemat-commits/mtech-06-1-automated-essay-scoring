@@ -1,4 +1,5 @@
 # Architecture — Project 06.1: Automated Essay Scoring
+> **Errata (fix pass):** The F3 block compares MTLD-band residual gaps (see 04_interface_list errata); there is no L2/dialect classifier in the shipped system.
 
 **Stage:** Stage 2 | **Date:** 2026-12-29 | **Brief Ref:** pp. 45–46
 

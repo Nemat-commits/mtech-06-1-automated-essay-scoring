@@ -1,4 +1,5 @@
 # Business Summary — Project 06.1: Automated Essay Scoring with Rubric-Aligned Neural Models and Bias Testing
+> **Errata (fix pass):** Fairness auditing in the shipped system compares MTLD lexical-diversity bands, not L2/ESL or dialect groups (ELLIPSE metadata supports no such labels). The L2/dialect framing below is the original business motivation, not a shipped capability.
 
 **Intern:** Nemat Ullah (Intern 06, AI / Machine Learning, Semester 7, COMSATS Abbottabad)  
 **Brief Reference:** M-Tech Student Project Book v1.0, pp. 45–46 | **Stage 1 One-Page Summary** | **Date:** 2026-12-29

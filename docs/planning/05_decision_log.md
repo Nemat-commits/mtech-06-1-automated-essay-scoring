@@ -1,4 +1,5 @@
 # Decision Log (ADRs) — Project 06.1
+> **Errata (fix pass):** ADR-004 profiles shipped as MTLD bands (`mtld_above_median` reference vs `mtld_below_median`), not `standard`/`l2_esl`/`dialect`. Residual-gap + bootstrap-CI method is as recorded.
 
 - **ADR-001 (Backbone):** Select compact Hugging Face pretrained encoder (`google/electra-small-discriminator` ~14M params or `distilroberta-base` — checked via CPU timing) rather than DeBERTa-large because this PC has no CUDA GPU (AMD RX 6600 XT) and ZIP must stay `< 500 MB`.
 - **ADR-002 (Multi-Task Loss):** Weighted sum of per-dimension `SmoothL1Loss` (Huber) across independent linear regression heads sharing the transformer pooled representation + optional length-consistency penalty during fine-tuning.
