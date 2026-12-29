@@ -206,9 +206,9 @@ def main() -> None:
         Paragraph("AI Usage Disclosure (Part 4 p. 6 &amp; Part 5 Item 4 p. 7)", h2),
         _tbl([
             ["Component", "AI-Assisted Parts", "Verification", "Intern Defense Note"],
-            ["src/models/rubric_encoder.py", "Multi-task HF PyTorch module &amp; LOO evidence", "Real CPU training on 630 ELLIPSE essays", "Explain mean pooling + SmoothL1 + LOO."],
-            ["src/fairness/*", "Adversarial perturbations &amp; bootstrap CI audit", "pytest unit tests + F2/F3 charts", "Explain residual gap vs. raw score gap."],
-            ["src/evaluation/agreement.py", "QWK, ±1 share &amp; Matplotlib figures", "pytest exactness check + visual review", "Discuss compact bert-tiny vs. DeBERTa trade-off."],
+            ["src/models/rubric_encoder.py", "Multi-task HF PyTorch module & LOO evidence", "Real CPU training on 630 ELLIPSE essays", "Explain mean pooling + SmoothL1 + LOO."],
+            ["src/fairness/*", "Adversarial perturbations & bootstrap CI audit", "pytest unit tests + F2/F3 charts", "Explain residual gap vs. raw score gap."],
+            ["src/evaluation/agreement.py", "QWK, ±1 share & Matplotlib figures", "pytest exactness check + visual review", "Discuss compact bert-tiny vs. DeBERTa trade-off."],
             ["src/api, src/web, scripts", "FastAPI, offline UI, PDF builder, ELLIPSE prep", "pytest + HTTP 422 check", "Demo F1->F4 + 422 live."],
             ["Dockerfile / Compose", "PG16 + FastAPI Compose YAML", "NOT YET RUN locally", "Run on Docker host before v1.0 tag."],
         ], [3.7*cm, 4.2*cm, 3.6*cm, cw-11.5*cm], 7.4),
